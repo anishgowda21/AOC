@@ -2,6 +2,7 @@ package d3
 
 import (
 	"aoc_2026/set"
+	"aoc_2026/util"
 	"fmt"
 	"os"
 	"strings"
@@ -11,7 +12,7 @@ func Part1(file string) int {
 	dataBytes, _ := os.ReadFile(file)
 	var sb strings.Builder
 	row, cols := 0, 0
-	for _, line := range strings.Split(string(dataBytes), "\n") {
+	for line := range strings.SplitSeq(string(dataBytes), "\n") {
 		if cols == 0 {
 			cols = len(line)
 		}
@@ -60,8 +61,7 @@ func Part1(file string) int {
 }
 
 func Part2(file string) int {
-	dataBytes, _ := os.ReadFile(file)
-	fMap := strings.Split(string(dataBytes), "\n")
+	fMap := util.ReadLines(file)
 	s := set.NewSet[[2]int]()
 
 	for i := range len(fMap) {

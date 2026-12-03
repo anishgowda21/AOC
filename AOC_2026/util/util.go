@@ -11,7 +11,7 @@ func ReadLines(path string) []string {
 	if err != nil {
 		panic(err)
 	}
-	return strings.Split(strings.TrimRight(string(data), "\n"), "\n")
+	return strings.Split(strings.TrimSpace(string(data)), "\n")
 }
 
 func toInts(lines []string) []int {
@@ -29,5 +29,3 @@ func toInts(lines []string) []int {
 func ReadInt(path string) []int {
 	return toInts(ReadLines(path))
 }
-
-
