@@ -3,7 +3,6 @@ package d3
 import (
 	"aoc_2026/set"
 	"aoc_2026/util"
-	"fmt"
 	"os"
 	"strings"
 )
@@ -23,7 +22,6 @@ func Part1(file string) int {
 	}
 
 	fMap := sb.String()
-	fmt.Println(fMap)
 	count := 0
 	currRow := 1
 	for i := range len(fMap) {
@@ -37,20 +35,15 @@ func Part1(file string) int {
 			continue
 		}
 
-		fmt.Printf("Found # with i in %d\n", i)
-
 		for j := i + 1; j < cols*currRow; j++ {
 			if fMap[j] != '#' {
 				continue
 			}
-			fmt.Printf("Found # with j in %d\n", j)
 			dis := j - i
 
 			pos1 := i + (dis * cols)
 			pos2 := j + (dis * cols)
-			fmt.Printf("Found  p1 p2 must be %d and %d\n", pos1, pos2)
 			if pos1 < len(fMap)-1 && pos2 < len(fMap) && fMap[pos1] == '#' && fMap[pos2] == '#' {
-				fmt.Printf("Found # with p1 p2 in %d and %d\n", pos1, pos2)
 				count++
 			}
 		}
