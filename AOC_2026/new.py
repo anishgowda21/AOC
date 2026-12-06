@@ -30,11 +30,11 @@ def read_session() -> str | None:
         return None
 
 
-def get_puzzle_input(day: int):
+def get_puzzle_input(day: int) -> str:
     session = read_session()
     if not session:
         print("warning: .aoc_session missing or empty, skipping download")
-        return None
+        return ""
 
     url = f"https://adventofcode.com/2026/day/{day}/input"
 
@@ -53,7 +53,7 @@ def get_puzzle_input(day: int):
     except URLError as e:
         print(f"warning: network error ({e.reason}), writing empty puzzle.txt")
 
-    return None
+    return ""
 
 
 def main():
@@ -73,7 +73,7 @@ def main():
     (day_dir / "solve.go").write_text(TEMPLATE.format(day=day))
     (day_dir / "example.txt").touch()
     puzzle_data = get_puzzle_input(day)
-    (day_dir / "puzzle.txt").write_text(puzzle_data or "")
+    (day_dir / "puzzle.txt").write_text(puzzle_data)
 
     print(f"created {day_dir.name}/ with solve.go, example.txt, puzzle.txt")
 
