@@ -6,6 +6,7 @@ import (
 	"aoc_2026/d3"
 	"aoc_2026/d4"
 	"aoc_2026/d5"
+	"aoc_2026/d6"
 	"flag"
 	"fmt"
 	"os"
@@ -19,6 +20,7 @@ var days = map[int][2]solver{
 	3: {d3.Part1, d3.Part2},
 	4: {d4.Part1, d4.Part2},
 	5: {d5.Part1, d5.Part2},
+	6: {d6.Part1, d6.Part2},
 }
 
 func fail(msg string) {
