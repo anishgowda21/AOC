@@ -3,6 +3,7 @@ package main
 import (
 	"aoc_2026/d1"
 	"aoc_2026/d10"
+	"aoc_2026/d11"
 	"aoc_2026/d2"
 	"aoc_2026/d3"
 	"aoc_2026/d4"
@@ -29,6 +30,7 @@ var days = map[int][2]solver{
 	8:  {d8.Part1, d8.Part2},
 	9:  {d9.Part1, d9.Part2},
 	10: {d10.Part1, d10.Part2},
+	11: {d11.Part1, d11.Part2},
 }
 
 func fail(msg string) {
